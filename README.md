@@ -41,3 +41,19 @@ pytest
 | GET | `/random` | A random Pokemon |
 | GET | `/battle?first=<id>&second=<id>` | Compare two Pokemon by stat total |
 | POST | `/pokemon` | Add a Pokemon |
+
+## Description
+A Flask API in Docker that returns Pokemon data, with testing from GitHub Actions.
+
+## Docker
+```bash
+docker build -t it4200-pokemon-api .
+docker run -d -p 8000:8000 --name pokemon-api it4200-pokemon-api
+
+## Changelog
+- fixed type filter, bug route, and name search so uppercase/lowercase doesn't break things
+- took out duplicate routes on /
+- added /health route and a test for it
+- added Dockerfile and .dockerignore
+- added github actions workflow to run pytest and build the docker image
+- merged branches into main and tagged v1.0.0
